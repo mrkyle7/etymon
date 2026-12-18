@@ -70,3 +70,7 @@ docker build -t etymon . && docker run -p 8080:8080 etymon   # the container Clo
 2. deploys it to the `etymon` service
 3. checks the service serves the page
 4. rolls back if the deploy fails
+
+## Break reminders
+
+**It's a turn-based game** ("Turn-based or live" in mrkyle7/cheetahmoongames' ADDING_A_GAME.md). Every page a player plays on loads `<script src="https://cheetahmoongames.com/break.js" defer></script>`, which asks players to take a break after a stretch of play across all the games (30 minutes unless they or their parent chose otherwise). `test/break-reminders.test.js` checks every page has it; keep that test, and add the tag to any new page.
