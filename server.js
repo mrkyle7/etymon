@@ -13,6 +13,8 @@ const path = require('path');
 const { createAuth } = require('./auth');
 const { recordsFromEnv, mergeInto } = require('./store');
 
+const VERSION = require('./package.json').version; // shown small in the footer
+
 const MAX_BODY = 64 * 1024;
 const WORD = /^[a-z]{1,20}$/;
 
@@ -85,8 +87,8 @@ function createServer({ auth = createAuth(), records = recordsFromEnv() } = {}) 
       const player = await auth.player(req);
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(player
-        ? { signedIn: true, id: player.id, name: player.name }
-        : { signedIn: false, loginUrl: auth.loginUrl('https://etymon.cheetahmoongames.com/') }));
+        ? { signedIn: true, id: player.id, name: player.name, version: VERSION }
+        : { signedIn: false, loginUrl: auth.loginUrl('https://etymon.cheetahmoongames.com/'), version: VERSION }));
       return;
     }
 
